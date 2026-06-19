@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gridsight"
+version = "1.0.0"
+description = "Leakage-safe Singapore electricity demand and USEP forecasting pipeline"
+requires-python = ">=3.11"
+dependencies = [
+  "duckdb==1.5.4",
+  "fastapi==0.137.2",
+  "google-cloud-firestore==2.27.0",
+  "google-cloud-storage==3.12.0",
+  "joblib==1.5.3",
+  "numpy==2.4.6",
+  "pandas==2.3.3",
+  "pyarrow==19.0.1",
+  "requests==2.34.2",
+  "scikit-learn==1.9.0",
+  "uvicorn[standard]==0.49.0"
+]
+
+[project.optional-dependencies]
+dev = ["jsonschema==4.26.0", "pytest==8.4.2", "ruff==0.15.18"]
+
+[project.scripts]
+gridsight-pipeline = "gridsight.pipeline:main"
+
+[tool.setuptools.packages.find]
+include = ["gridsight*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]

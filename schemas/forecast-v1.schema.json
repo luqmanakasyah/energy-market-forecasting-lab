@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/luqmanakasyah/energy-market-forecasting-lab/main/schemas/forecast-v1.schema.json",
+  "title": "GridSight forecast artifact v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion", "runId", "generatedAt", "dataCutoff", "forecastDate", "market",
+    "freshness", "dataMode", "modelVersions", "featuresVersion", "intervals", "metrics",
+    "backtest", "notes", "sources", "limitations"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "runId": { "type": "string", "minLength": 3 },
+    "generatedAt": { "type": "string", "format": "date-time" },
+    "dataCutoff": { "type": "string", "format": "date-time" },
+    "forecastDate": { "type": "string", "format": "date" },
+    "market": { "const": "Singapore NEMS" },
+    "freshness": { "enum": ["fresh", "stale", "degraded"] },
+    "dataMode": { "enum": ["official-public-data", "demo-fallback"] },
+    "modelVersions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["demand", "price", "spike"],
+      "properties": {
+        "demand": { "type": "string" },
+        "price": { "type": "string" },
+        "spike": { "type": "string" }
+      }
+    },
+    "featuresVersion": { "type": "string" },
+    "intervals": {
+      "type": "array",
+      "minItems": 48,
+      "maxItems": 48,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["period", "time", "demandP10", "demandP50", "demandP90", "priceP10", "priceP50", "priceP90", "spikeProbability"],
+        "properties": {
+          "period": { "type": "integer", "minimum": 1, "maximum": 48 },
+          "time": { "type": "string", "pattern": "^[0-2][0-9]:[0-5][0-9]$" },
+          "demandP10": { "type": "number" },
+          "demandP50": { "type": "number" },
+          "demandP90": { "type": "number" },
+          "priceP10": { "type": "number" },
+          "priceP50": { "type": "number" },
+          "priceP90": { "type": "number" },
+          "spikeProbability": { "type": "number", "minimum": 0, "maximum": 1 }
+        }
+      }
+    },
+    "metrics": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "unit", "model", "baseline", "improvementPct"],
+        "properties": {
+          "label": { "type": "string" },
+          "unit": { "type": "string" },
+          "model": { "type": "number" },
+          "baseline": { "type": "number" },
+          "improvementPct": { "type": "number" }
+        }
+      }
+    },
+    "backtest": { "type": "array", "minItems": 1, "items": { "type": "object" } },
+    "notes": { "type": "array", "minItems": 1, "items": { "type": "object" } },
+    "sources": { "type": "array", "minItems": 1, "items": { "type": "object" } },
+    "limitations": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+  }
+}
