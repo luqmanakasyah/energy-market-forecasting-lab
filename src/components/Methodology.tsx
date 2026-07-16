@@ -3,7 +3,7 @@ import type { ForecastArtifact } from '../types'
 
 const steps = [
   { icon: Database, title: 'Official market data', body: 'Half-hourly USEP, demand, solar and constraint signals are ingested from EMC’s public NEMS downloads.' },
-  { icon: Braces, title: 'Leakage-safe features', body: 'Calendar, one-day and seven-day lags, rolling statistics and lagged solar are built using information available at issuance time.' },
+  { icon: Braces, title: 'Leakage-safe features', body: 'Calendar plus two-day and seven-day lags, rolling statistics and lagged solar use only information available by the 18:15 SGT issuance cutoff.' },
   { icon: Gauge, title: 'Quantile models', body: 'Histogram gradient boosting estimates P10, P50 and P90 for demand and USEP, with a seasonal-naive fallback.' },
   { icon: ShieldCheck, title: 'Rolling validation', body: 'Models are evaluated through time, against the same forecast horizon shown in the product—not a random holdout.' },
 ]

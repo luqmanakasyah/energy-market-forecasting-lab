@@ -8,7 +8,7 @@ Verified render: `/tmp/gridsight-desktop.png` during final QA (temporary, not co
 | Information hierarchy | Quiet header and control strip lead into one dominant forecast canvas | Same header/control/chart sequence and first-viewport emphasis | Matched |
 | Colour system | True white canvas, graphite text, cyan demand, amber price | Exact semantic palette preserved without dark mode, glow, or decorative gradients | Matched |
 | Container model | Open rails, hairline rules, minimal cards | Watch rail, metric rows, provenance grid and methodology remain open; only exposure output is bordered | Matched |
-| Typography | Editorial sans with monospaced metrics | Inter UI/narrative typography and DM Mono metrics/identifiers | Matched |
+| Typography | Editorial sans with monospaced metrics | System-native UI sans with system-native monospace metrics/identifiers; no third-party font request | Matched with more deterministic rendering |
 | Chart treatment | Dual-axis lines, translucent uncertainty bands and risk cursor | Responsive dual-axis Recharts canvas with P10–P90 bands and elevated-risk reference lines | Matched with real model values |
 | Evidence section | Model-versus-baseline rows and small trend lines | Rolling-origin metrics, daily sparklines and improvement percentages | Improved from concept through real evidence |
 | Commercial controls | Portfolio and imbalance-cost controls with one outcome | Accessible range controls and deterministic scenario calculation | Matched |

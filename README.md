@@ -26,14 +26,16 @@ The deployed cloud run evaluates 30 operating days across three rolling origins:
 
 | Target | Candidate | Seven-day seasonal baseline | Error reduction |
 |---|---:|---:|---:|
-| Demand WAPE | 2.8% | 3.4% | 19.0% |
-| USEP MAE | S$33.6/MWh | S$40.2/MWh | 16.4% |
+| Demand WAPE | 2.2% | 2.7% | 18.0% |
+| USEP MAE | S$38.1/MWh | S$55.4/MWh | 31.2% |
 
-These figures are generated from the public EMC history by the deployed pipeline and may change as new final market data is published.
+These figures were regenerated from the public EMC history on 16 July 2026 and may change as new final market data is published. The latest archive cutoff is 8 July, so the corresponding 9 July forecast is correctly marked stale rather than presented as current.
 
 ## What reviewers can inspect
 
-The live product shows tomorrow's 48 half-hour demand and USEP intervals, uncertainty bands, elevated price-risk windows, thirty-day backtest performance, a parameterised portfolio sensitivity, and the complete provenance of the published run.
+The live product shows the latest published 48 half-hour demand and USEP intervals, uncertainty bands, elevated price-risk intervals, thirty-day backtest performance, a parameterised portfolio sensitivity, and complete run provenance. Fresh, same-day and stale publications receive date-correct headings.
+
+The scheduled issuance is 18:15 SGT. Every target-dependent feature uses at least a 96-half-hour lag, and an automated mutation test proves that observations after the issuance cutoff cannot change any next-day feature.
 
 The repository demonstrates Python, pandas, scikit-learn, SQL/time-series reasoning, FastAPI, containerisation, React/TypeScript, Firebase Hosting, Cloud Run Jobs, Cloud Scheduler, Cloud Storage, Firestore, tests, and CI/CD.
 
@@ -51,7 +53,7 @@ flowchart LR
     CI --> API
 ```
 
-The static artifact remains a last-known-good fallback if the API is unavailable. Firestore stores only compact run metadata—not analytical history.
+The static artifact remains a last-known-good fallback if the API is unavailable. Remote artifacts are runtime-validated before rendering, and an expired forecast is labelled stale from the current Singapore date rather than trusting a stored status flag. Firestore stores only compact run metadata—not analytical history.
 
 ## Run locally
 
@@ -61,7 +63,8 @@ Requirements: Node 22+, Python 3.11+ recommended, and internet access for the of
 npm ci
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -e '.[dev]'
+pip install --require-hashes -r requirements-dev.lock
+pip install -e . --no-deps --no-build-isolation
 python -m gridsight.pipeline
 npm run dev
 ```
@@ -79,7 +82,10 @@ uvicorn gridsight.api:app --reload --host 127.0.0.1 --port 8080
 ```bash
 python -m ruff check gridsight tests
 python -m pytest
+pip-audit -r requirements-dev.lock
+npm audit --audit-level=high
 npm run check
+npm run test:e2e
 docker build -t gridsight:local .
 ```
 

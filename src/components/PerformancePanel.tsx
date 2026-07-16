@@ -13,7 +13,7 @@ export function PerformancePanel({ artifact }: { artifact: ForecastArtifact }) {
         const baselineKey = index === 0 ? 'demandBaseline' : 'priceBaseline'
         return <div className="metric-row" role="row" key={metric.label}>
           <strong role="rowheader">{metric.label}</strong>
-          <div role="cell"><b className={index === 0 ? 'cyan' : 'orange'}>{metric.unit === '%' ? '' : metric.unit === 'S$/MWh' ? 'S$' : ''}{formatNumber(metric.model, 1)}{metric.unit === '%' ? '%' : '/MWh'}</b><Sparkline data={artifact.backtest} dataKey={key} color={index === 0 ? '#00a6d6' : '#f36b16'} /></div>
+          <div role="cell"><b className={index === 0 ? 'cyan' : 'orange'}>{metric.unit === '%' ? '' : metric.unit === 'S$/MWh' ? 'S$' : ''}{formatNumber(metric.model, 1)}{metric.unit === '%' ? '%' : '/MWh'}</b><Sparkline data={artifact.backtest} dataKey={key} color={index === 0 ? '#007fa3' : '#b84a00'} /></div>
           <div role="cell"><b>{metric.unit === '%' ? '' : 'S$'}{formatNumber(metric.baseline, 1)}{metric.unit === '%' ? '%' : '/MWh'}</b><Sparkline data={artifact.backtest} dataKey={baselineKey} color="#74818c" /></div>
           <span role="cell" className="improvement"><ArrowDownRight size={16} />{formatNumber(metric.improvementPct, 1)}% lower error</span>
         </div>
@@ -23,5 +23,5 @@ export function PerformancePanel({ artifact }: { artifact: ForecastArtifact }) {
 }
 
 function Sparkline({ data, dataKey, color }: { data: ForecastArtifact['backtest']; dataKey: string; color: string }) {
-  return <span className="sparkline"><ResponsiveContainer width="100%" height={34}><LineChart data={data}><Line type="monotone" dataKey={dataKey} stroke={color} strokeWidth={1.5} dot={false} /></LineChart></ResponsiveContainer></span>
+  return <span className="sparkline"><ResponsiveContainer width="100%" height={34}><LineChart data={data}><Line type="monotone" dataKey={dataKey} stroke={color} strokeWidth={1.5} dot={false} isAnimationActive={false} /></LineChart></ResponsiveContainer></span>
 }

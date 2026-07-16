@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { fallbackArtifact } from '../data/fallback'
+import { newestArtifact, parseForecastArtifact } from '../lib/forecast'
 import type { ForecastArtifact } from '../types'
 
 export function useForecast() {
@@ -9,13 +10,14 @@ export function useForecast() {
   useEffect(() => {
     const controller = new AbortController()
     const load = async () => {
-      let published = false
+      let publishedArtifact: ForecastArtifact | null = null
       const cacheBuster = Date.now()
       try {
         const staticResponse = await fetch(`/artifacts/forecast-latest.json?run=${cacheBuster}`, { cache: 'no-store', signal: controller.signal })
         if (!staticResponse.ok) throw new Error('Static artifact unavailable')
-        setArtifact(await staticResponse.json() as ForecastArtifact)
-        published = true
+        const staticArtifact: unknown = await staticResponse.json()
+        publishedArtifact = parseForecastArtifact(staticArtifact)
+        setArtifact(publishedArtifact)
         setLoading(false)
       } catch {
         // The API remains a second independent source of the latest validated run.
@@ -23,10 +25,14 @@ export function useForecast() {
       try {
         const apiResponse = await fetch(`/api/forecast?run=${cacheBuster}`, { cache: 'no-store', signal: controller.signal })
         if (!apiResponse.ok) throw new Error('API unavailable')
-        setArtifact(await apiResponse.json() as ForecastArtifact)
-        published = true
+        const apiArtifact: unknown = await apiResponse.json()
+        const validatedApi = parseForecastArtifact(apiArtifact)
+        publishedArtifact = publishedArtifact
+          ? newestArtifact(publishedArtifact, validatedApi)
+          : validatedApi
+        setArtifact(publishedArtifact)
       } catch {
-        if (!published) setArtifact(fallbackArtifact)
+        if (!publishedArtifact) setArtifact(fallbackArtifact)
       } finally {
         setLoading(false)
       }

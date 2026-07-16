@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=69", "wheel"]
+requires = ["setuptools==83.0.0", "wheel==0.47.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -15,14 +15,14 @@ dependencies = [
   "joblib==1.5.3",
   "numpy==2.4.6",
   "pandas==2.3.3",
-  "pyarrow==19.0.1",
+  "pyarrow==23.0.1",
   "requests==2.34.2",
   "scikit-learn==1.9.0",
   "uvicorn[standard]==0.49.0"
 ]
 
 [project.optional-dependencies]
-dev = ["jsonschema==4.26.0", "pytest==8.4.2", "ruff==0.15.18"]
+dev = ["jsonschema==4.26.0", "pip-audit==2.10.1", "pytest==9.0.3", "ruff==0.15.18", "setuptools==83.0.0", "wheel==0.47.0"]
 
 [project.scripts]
 gridsight-pipeline = "gridsight.pipeline:main"

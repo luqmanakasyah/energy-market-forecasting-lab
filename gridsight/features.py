@@ -5,9 +5,9 @@ import pandas as pd
 
 FEATURE_COLUMNS = [
     "period_sin", "period_cos", "dow_sin", "dow_cos", "month_sin", "month_cos",
-    "is_weekend", "demand_lag_48", "demand_lag_96", "demand_lag_336",
-    "demand_roll_48", "demand_same_period_7d", "price_lag_48", "price_lag_336",
-    "price_roll_48", "solar_lag_48", "solar_lag_336",
+    "is_weekend", "demand_lag_96", "demand_lag_336",
+    "demand_roll_48", "demand_same_period_7d", "price_lag_96", "price_lag_336",
+    "price_roll_48", "solar_lag_96", "solar_lag_336",
 ]
 
 
@@ -22,14 +22,14 @@ def build_feature_frame(data: pd.DataFrame) -> pd.DataFrame:
     frame["month_sin"] = np.sin(2 * np.pi * dt.dt.month / 12)
     frame["month_cos"] = np.cos(2 * np.pi * dt.dt.month / 12)
     frame["is_weekend"] = (dt.dt.dayofweek >= 5).astype(int)
-    for lag in (48, 96, 336):
+    for lag in (96, 336):
         frame[f"demand_lag_{lag}"] = frame["demand_mw"].shift(lag)
-    for lag in (48, 336):
+    for lag in (96, 336):
         frame[f"price_lag_{lag}"] = frame["usep_sgd_mwh"].shift(lag)
         frame[f"solar_lag_{lag}"] = frame["solar_mw"].shift(lag)
-    frame["demand_roll_48"] = frame["demand_mw"].shift(48).rolling(48, min_periods=24).mean()
-    frame["demand_same_period_7d"] = frame["demand_mw"].shift(48).rolling(336, min_periods=96).mean()
-    frame["price_roll_48"] = frame["usep_sgd_mwh"].shift(48).rolling(48, min_periods=24).median()
+    frame["demand_roll_48"] = frame["demand_mw"].shift(96).rolling(48, min_periods=24).mean()
+    frame["demand_same_period_7d"] = frame["demand_mw"].shift(96).rolling(336, min_periods=96).mean()
+    frame["price_roll_48"] = frame["usep_sgd_mwh"].shift(96).rolling(48, min_periods=24).median()
     return frame
 
 

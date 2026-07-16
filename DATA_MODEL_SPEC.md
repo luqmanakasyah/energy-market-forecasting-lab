@@ -98,8 +98,9 @@ Use deep learning only if rolling out-of-sample evidence justifies the extra com
 ## Backtesting protocol
 
 - Expanding or sliding training window with rolling origins.
-- Forecast issuance time fixed before each validation day.
-- Feature generation rerun independently for every fold.
+- Forecast issuance is fixed at 18:15 SGT before each validation day; the latest admissible same-day interval begins at 18:00.
+- Target-dependent features use at least a 96-half-hour lag, making all next-day periods invariant to later same-day observations.
+- Feature generation is rerun independently for every fold.
 - Final untouched test period reserved before model selection.
 - Report aggregate metrics and distributions across days.
 - Compare every model with its baseline and with the previous production candidate.

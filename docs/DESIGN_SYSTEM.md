@@ -18,7 +18,7 @@ A calm energy-operations console: true white canvas, graphite editorial typograp
 - Price: `#f36b16`
 - Healthy: `#16833d`
 - Radius: 5–8 px for controls only; content primarily uses open layout.
-- Type: Inter for interface and narrative; DM Mono for metrics and identifiers.
+- Type: system-native UI sans for interface and narrative; system-native monospace for metrics and identifiers. This avoids a render-blocking third-party font request.
 
 ## Component families
 

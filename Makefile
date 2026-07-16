@@ -2,10 +2,12 @@
 
 install:
 	npm ci
-	python3 -m pip install -e '.[dev]'
+	python3 -m pip install --require-hashes -r requirements-dev.lock
+	python3 -m pip install -e . --no-deps --no-build-isolation
 
 install-python:
-	python3 -m pip install -e '.[dev]'
+	python3 -m pip install --require-hashes -r requirements-dev.lock
+	python3 -m pip install -e . --no-deps --no-build-isolation
 
 data:
 	python3 -m gridsight.pipeline
