@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   plugins: [react()],
   build: {
-    sourcemap: true,
+    sourcemap: false,
     rollupOptions: {
       output: { manualChunks: (id) => id.includes('node_modules/recharts') ? 'charts' : undefined },
     },
@@ -13,5 +13,6 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: './src/test/setup.ts',
     globals: true,
+    exclude: ['tests/e2e/**', 'node_modules/**', 'dist/**'],
   },
 })

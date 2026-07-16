@@ -15,7 +15,11 @@ GridSight produces a public-data demonstration of next-day half-hourly Singapore
 
 Histogram gradient boosting with quantile loss is used for P10/P50/P90. A histogram gradient-boosting classifier estimates whether an interval exceeds the training sample's 95th-percentile price threshold.
 
-Inputs include trading-period and calendar cycles, one-day/two-day/seven-day demand lags, one-day/seven-day price lags, lagged solar, and rolling statistics shifted to respect issuance time.
+Inputs include trading-period and calendar cycles, two-day and seven-day demand, price and solar lags, plus rolling statistics shifted by at least 96 half-hours.
+
+## Issuance and feature-availability contract
+
+The scheduled next-day run is issued at 18:15 SGT. The latest admissible same-day interval begins at 18:00 SGT; later observations are treated as unavailable even if a historical archive contains them. Every target-dependent feature therefore uses a minimum 96-half-hour lag, so all 48 next-day predictions are invariant to observations arriving after issuance. An automated mutation test enforces this contract across demand, price, solar and rolling features.
 
 ## Evaluation
 

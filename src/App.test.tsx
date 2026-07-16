@@ -9,13 +9,14 @@ Object.defineProperty(window.HTMLElement.prototype, 'scrollIntoView', { value: v
 describe('GridSight dashboard', () => {
   it('renders forecast decisions and model evidence', async () => {
     render(<App />)
-    expect(screen.getByRole('heading', { name: /tomorrow's market outlook/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /illustrative market outlook/i })).toBeInTheDocument()
     expect(await screen.findByText(/baseline vs model performance/i)).toBeInTheDocument()
     expect(await screen.findByText(/demo fallback active/i)).toBeInTheDocument()
   })
 
   it('updates commercial exposure when the portfolio changes', async () => {
     render(<App />)
+    await screen.findByText(/demo fallback active/i)
     const slider = screen.getByRole('slider', { name: /hypothetical portfolio/i })
     fireEvent.change(slider, { target: { value: '120' } })
     expect(screen.getByText(/120 MW/i)).toBeInTheDocument()
@@ -23,7 +24,8 @@ describe('GridSight dashboard', () => {
 
   it('has no automated accessibility violations', async () => {
     render(<App />)
-    await screen.findByText(/baseline vs model performance/i)
+    await screen.findByText(/demo fallback active/i)
+    // JSDOM has no canvas implementation; WCAG contrast is enforced in the Chromium e2e suite.
     const results = await axe.run(document.body, { rules: { 'color-contrast': { enabled: false } } })
     expect(results.violations).toEqual([])
   })
