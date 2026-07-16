@@ -17,7 +17,7 @@ npm run check
 "$PYTHON_BIN" -m pytest
 npm run build
 
-gcloud builds submit --project "$PROJECT_ID" --tag "$IMAGE" .
+gcloud builds submit --project "$PROJECT_ID" --suppress-logs --tag "$IMAGE" .
 
 gcloud run deploy gridsight-api \
   --project "$PROJECT_ID" --region "$REGION" --image "$IMAGE" --platform managed \
