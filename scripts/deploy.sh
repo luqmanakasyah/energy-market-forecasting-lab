@@ -17,7 +17,26 @@ npm run check
 "$PYTHON_BIN" -m pytest
 npm run build
 
-gcloud builds submit --project "$PROJECT_ID" --suppress-logs --tag "$IMAGE" .
+BUILD_ID="$(gcloud builds submit --project "$PROJECT_ID" --async --format='value(id)' --tag "$IMAGE" .)"
+echo "Cloud Build ${BUILD_ID} submitted"
+BUILD_STATUS=""
+for _ in $(seq 1 120); do
+  BUILD_STATUS="$(gcloud builds describe "$BUILD_ID" --project "$PROJECT_ID" --format='value(status)')"
+  case "$BUILD_STATUS" in
+    SUCCESS)
+      break
+      ;;
+    FAILURE|INTERNAL_ERROR|TIMEOUT|CANCELLED|EXPIRED)
+      echo "Cloud Build ${BUILD_ID} failed with status ${BUILD_STATUS}" >&2
+      exit 1
+      ;;
+  esac
+  sleep 10
+done
+if [[ "$BUILD_STATUS" != "SUCCESS" ]]; then
+  echo "Cloud Build ${BUILD_ID} did not finish within 20 minutes; last status: ${BUILD_STATUS}" >&2
+  exit 1
+fi
 
 gcloud run deploy gridsight-api \
   --project "$PROJECT_ID" --region "$REGION" --image "$IMAGE" --platform managed \
